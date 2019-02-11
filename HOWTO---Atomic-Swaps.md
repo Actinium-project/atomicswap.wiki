@@ -29,7 +29,7 @@ torenabled=0
 zmqpubrawblock=tcp://127.0.0.1:28332
 zmqpubrawtx=tcp://127.0.0.1:28333
 addnode=goldmine.actinium.org
-addnode=bws.actinium.org
+addnode=api.actinium.org
 addnode=electrum1.actinium.org
 deprecatedrpc=signrawtransaction
 ```
