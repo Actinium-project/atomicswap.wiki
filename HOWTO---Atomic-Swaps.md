@@ -15,6 +15,7 @@
 * Your **Actinium.conf** must activate certain *deprecated* methods which are currently being used by the atomic swap tools. Future versions may be using newer variants. Here is an example configuration.
 
 ```bash
+testnet=1
 debug=0
 shrinkdebugfile=1
 server=1
