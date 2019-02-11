@@ -89,7 +89,7 @@ Locktime: 2019-02-11 20:09:46 +0000 UTC
 Locktime reached in 23h44m56s
 ```
 
-We see proper lock times (24h) and also our address (JTrVLmhVfpFGSMUknXGsZJjvoPQT7DGk4P) as well as the Secret Hash that we will use to redeem the funds.
+We see proper lock times (**24h**), our address (**JTrVLmhVfpFGSMUknXGsZJjvoPQT7DGk4P**), and the **Secret Hash** that we will use to redeem these funds.
 
 #### The other side now redeems the funds locked by us.
 
