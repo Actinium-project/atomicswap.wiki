@@ -117,6 +117,10 @@ $ acmatomicswap -testnet extractsecret 020000000105c3c623d903430ee473fdf30edcf7b
 Secret: b731f4129255bb0e9303dd3114cbb82fd38e7732da9c7eba4367e4ba7b5c6bcc
 ```
 
+```bash
+$ Secret: b731f4129255bb0e9303dd3114cbb82fd38e7732da9c7eba4367e4ba7b5c6bcc
+````
+
 ##### Redeem ACMs
 
 ```bash
