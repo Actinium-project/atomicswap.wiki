@@ -12,6 +12,26 @@
 
 * Only use P2PKH addresses. This can be done via console by invoking *getnewaddress "" legacy*
 
+* Your **Actinium.conf** must activate certain *deprecated* methods which are currently being used by the atomic swap tools. Future versions may be using newer variants. Here is an example configuration.
+
+```bash
+debug=0
+shrinkdebugfile=1
+server=1
+listen=1
+port=4335
+rpcport=2301
+rpcuser=your_user_name
+rpcpassword=your_password
+torenabled=0
+zmqpubrawblock=tcp://127.0.0.1:28332
+zmqpubrawtx=tcp://127.0.0.1:28333
+addnode=goldmine.actinium.org
+addnode=bws.actinium.org
+addnode=electrum1.actinium.org
+deprecatedrpc=signrawtransaction
+```
+
 -------
 
 The **commands** used in this tutorial need certain parameters that will be produced by successful execution of other commands. 
