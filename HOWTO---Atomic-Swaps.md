@@ -10,7 +10,7 @@
 
 * To be able to execute atomic swaps you must use the [legacy variant](https://github.com/Actinium-project/Actinium/releases/tag/v0.18.5.0) of Actinium wallet.
 
-* Only use P2PKH addresses. This can be done via console by invoking *getnewaddress "" legacy*
+* Only use P2PKH addresses. This can be done via console by invoking `getnewaddress "" legacy`
 
 * Your **Actinium.conf** must activate certain *deprecated* methods which are currently being used by the atomic swap tools. Future versions may be using newer variants. Here is an example configuration.
 
