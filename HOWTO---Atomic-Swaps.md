@@ -1,11 +1,14 @@
-### Atomic Swaps with BTC (applicable to other cryptocurrencies as well)
+### Atomic Swaps with ACM & BTC
 
-_Hint_: Depending on your configuration you might have to use additional parameters --rpcuser & --rpcpass to access the wallets/daemons
+--------
 
+_Hint_: Depending on your configuration you might have to use additional parameters **--rpcuser** & **--rpcpass** to access the wallet.
+
+_Hint 2_: The commands from this tutorial are applicable to other supported cryptocurrencies as well.
 
 -------
 
-The **commands** used in this tutorial need certain parameters that will be produced by successful execution of other commands. Those are as follows:
+The **commands** used in this tutorial need certain parameters that will be produced by successful execution of other commands. 
 
 ```bash
 initiate <participant address> <amount>
