@@ -6,6 +6,8 @@ _Hint_: Depending on your configuration you might have to use additional paramet
 
 _Hint 2_: The commands from this tutorial are applicable to other supported cryptocurrencies as well.
 
+_Hint 3_: to be able to execute atomic swaps you must use the [legacy variant](https://github.com/Actinium-project/Actinium/releases/tag/v0.18.5.0) of Actinium wallet.
+
 -------
 
 The **commands** used in this tutorial need certain parameters that will be produced by successful execution of other commands. 
