@@ -2,6 +2,25 @@
 
 _Hint_: Depending on your configuration you might have to use additional parameters --rpcuser & --rpcpass to access the wallets/daemons
 
+
+-------
+
+The **commands** used in this tutorial need certain parameters that will be produced by successful execution of other commands. Those are as follows:
+
+```bash
+initiate <participant address> <amount>
+participate <initiator address> <amount> <secret hash>
+redeem <contract> <contract transaction> <secret>
+refund <contract> <contract transaction>
+extractsecret <redemption transaction> <secret hash>
+auditcontract <contract> <contract transaction>
+```
+-----
+
+The participating sides in the atomic swap described below use the same set of commands via their respective tools (*acmatomicswap* & *btcatomicswap*).
+
+-----
+
 #### Create initiating transaction
 
 Here we initiate an atomic swap by promising to pay 0.00001 BTC to address **miAZVuFy2cfS1U6V1Bqpbf3opWvV6EvLyw**
