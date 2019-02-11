@@ -46,7 +46,7 @@ Locktime: 2019-02-12 20:02:40 +0000 UTC
 Locktime reached in 47h57m18s
 ```
 
-The party only gets the **Secret Hash** **but not** the Secret. That will be released only after we have successfully redeemed the funds provided by the other party. The audit so far seems to be ok. The address is the one the party controls and also the refund address is OK.
+The party only gets the **Secret Hash** **but not** the Secret. That will be released only after we have successfully redeemed the funds provided by it. The audit so far seems to be ok. The address is the one the party controls and also the refund address is OK.
 
 #### The other party declares its participation in atomic swap
 
