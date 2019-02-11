@@ -17,13 +17,13 @@ auditcontract <contract> <contract transaction>
 ```
 -----
 
-The participating sides in the atomic swap described below use the same set of commands via their respective tools (*acmatomicswap* & *btcatomicswap*).
+The participating sides (**A** & **B**) in the atomic swap described below use the same set of commands via their respective tools (*btcatomicswap* & *acmatomicswap*).
 
 -----
 
 #### Create initiating transaction
 
-Here we initiate an atomic swap by promising to pay 0.00001 BTC to address **miAZVuFy2cfS1U6V1Bqpbf3opWvV6EvLyw**
+Here the party B, initiates an atomic swap by promising to pay 0.00001 BTC to address **miAZVuFy2cfS1U6V1Bqpbf3opWvV6EvLyw**
 
 ```bash
 $ btcatomicswap --testnet initiate miAZVuFy2cfS1U6V1Bqpbf3opWvV6EvLyw 0.00001
@@ -47,10 +47,10 @@ Publish contract transaction? [y/N] y
 Published contract transaction (970876d6bbafc6bcb6e2af76c48af390bdf7dc0ef3fd73e40e4303d923c6c305) 
 ```
 
-The most important part is of course the **Secret** which we will keep for ourselves until we have redeemed the funds from the other side. 
+The most important part is of course the **Secret** which B will keep for its until it has redeemed the funds from party A.
 
 
-#### The other party now audits our initiating transaction
+#### The other party, A, now audits B's initiating contract
 
 ```bash
 $ btcatomicswap --testnet auditcontract 6382012088a8206d957766ba77b2b2b77f8d0c1455ee359aafbd87edce839c574c8b7d11a1f3e08876a9141d0d0779ad4f9dcff308630a4a284c1aa6efbc7b67046026635cb17576a914a56407e615b3957442b47e6d4c07cfb0041404ac6888ac 020000000001017739f97422720f33c37eb9a27271dd8236eebb731e7b40e3214cd8f3aa7d9ad80100000017160014cff1d9fb1652b58ef1cabd0dc12bc19a64ebb9f0feffffff02e80300000000000017a914b4e49c9485198f12720f2a278229e167cd9ad066870409ee000000000017a914351ad3b31033373673429bd431df41fa514df0c787024730440220241990ed39ba3fb1e26446b092ce577177601beb4b0d3bfd7d0ca89103e61eba02202b71d142938312eb1e4ebdeb4443f3c9b1e0df478e730aff4988273ac2e0ea510121029099aa3862997c2b6e2c19b641ab3463c9be458619f1a594294b58b35690217900000000
@@ -65,13 +65,15 @@ Locktime: 2019-02-12 20:02:40 +0000 UTC
 Locktime reached in 47h57m18s
 ```
 
-The party only gets the **Secret Hash** **but not** the Secret. That will be released only after we have successfully redeemed the funds provided by it. The audit so far seems to be ok. The address is the one the party controls and also the refund address is OK.
+A only gets the **Secret Hash** **but not** the Secret. That will be released only after B has successfully redeemed the funds provided by A. 
 
-#### The other party declares its participation in atomic swap
+In this case the audit seems to be ok. The recipient address belongs to A so it's obvious that only A has the corresponding private key.
 
-As the audit from above showed the address controlled by the other party (**miAZVuFy2cfS1U6V1Bqpbf3opWvV6EvLyw**) it decided to continue with the agreement. 
+#### A now declares its participation in this atomic swap
 
-The other side promises to pay us 10.0ACM for the 0.00001BTC we funded above in the initiating transaction. It uses the Secret Hash to bind its promise to our own funding transaction. The goal is clear: _if you take my funds I will take yours because you connected them together_.
+As the audit from above showed the address controlled by A (**miAZVuFy2cfS1U6V1Bqpbf3opWvV6EvLyw**) it has decided to continue with the agreement by invoking the command *participate*.
+
+A now promises to pay B 10.0ACM for the 0.00001BTC it funded above in the initiating transaction. A uses B's **Secret Hash** to bind its promise to B's contract. The goal is clear: _if you take my funds I will take yours because they're connected together_.
 
 ```bash
 $ acmatomicswap -testnet participate JTrVLmhVfpFGSMUknXGsZJjvoPQT7DGk4P 10.0 6d957766ba77b2b2b77f8d0c1455ee359aafbd87edce839c574c8b7d11a1f3e0
@@ -92,7 +94,7 @@ Publish contract transaction? [y/N] y
 Published contract transaction (8b5af3b2e6bc7c2f7d8635384ca9d7afc16659a7378b8c76ab80a5c8802be21d)
 ```
 
-And of course we will audit this transaction the same way the other party did with our own:
+The party B will audit A's transaction as well:
 
 ```bash
 $ acmatomicswap -testnet auditcontract 6382012088a8206d957766ba77b2b2b77f8d0c1455ee359aafbd87edce839c574c8b7d11a1f3e08876a914663b5544c11783c6742c5caa612c2e54a771b26367048ad6615cb17576a914722b7c937b2c788756bda0c4c5bc691792d968116888ac 02000000011936ac89e57c792b3c8aa2405c61aa501b45a9e5bbb496f79d3eff627f02ff03000000006a4730440220199e3fc57039ab38c923ad418d61804b0ebdcfd8e8134736ac13201de47da77202200a7e34f919488a346174e0560b92656bf81f368d9a6bd5d8c7dcacb2f13323c7012102df656a76f5cebb5f48ad5c94a608dcc391c44b9c883963766543a54b9e668020feffffff0200ca9a3b0000000017a914e02d7dfc62001c4fe39036e9552a81a96698cbdf87a2bff0050000000017a91424019fe10bfd1712eab0cc505d75e9f4669276cd8700000000
@@ -108,9 +110,9 @@ Locktime: 2019-02-11 20:09:46 +0000 UTC
 Locktime reached in 23h44m56s
 ```
 
-We see proper lock times (**24h**), our address (**JTrVLmhVfpFGSMUknXGsZJjvoPQT7DGk4P**), and the **Secret Hash** that we will use to redeem these funds.
+B sees proper lock times (**24h**), its address (**JTrVLmhVfpFGSMUknXGsZJjvoPQT7DGk4P**), and the **Secret Hash** that it recognizes as its own. The result is clear: *because the Secret Hash corresponds to the Secret only B knows, B can be sure that it will be able to redeem funds provided by A*.
 
-#### The other side now redeems the funds locked by us.
+#### The party A now redeems the BTC funds provided by B.
 
 ```bash
 $ btcatomicswap --testnet redeem 6382012088a8206d957766ba77b2b2b77f8d0c1455ee359aafbd87edce839c574c8b7d11a1f3e08876a9141d0d0779ad4f9dcff308630a4a284c1aa6efbc7b67046026635cb17576a914a56407e615b3957442b47e6d4c07cfb0041404ac6888ac 020000000001017739f97422720f33c37eb9a27271dd8236eebb731e7b40e3214cd8f3aa7d9ad80100000017160014cff1d9fb1652b58ef1cabd0dc12bc19a64ebb9f0feffffff02e80300000000000017a914b4e49c9485198f12720f2a278229e167cd9ad066870409ee000000000017a914351ad3b31033373673429bd431df41fa514df0c787024730440220241990ed39ba3fb1e26446b092ce577177601beb4b0d3bfd7d0ca89103e61eba02202b71d142938312eb1e4ebdeb4443f3c9b1e0df478e730aff4988273ac2e0ea510121029099aa3862997c2b6e2c19b641ab3463c9be458619f1a594294b58b35690217900000000 b731f4129255bb0e9303dd3114cbb82fd38e7732da9c7eba4367e4ba7b5c6bcc
@@ -124,12 +126,12 @@ Publish redeem transaction? [y/N] y
 Published redeem transaction (f0be32fb27d5ff8b49936337d18b9321d735ecc03b5db4fc6417abcbffb34ede)
 ```
 
-After the transaction has been published we will be able to redeem the ACMs in two steps:
+After the transaction has been published B will be able to redeem the ACMs in two steps:
 
-* We extract the Secret packed inside the previous BTC-redeem transaction
-* We use this Secret to unlock the ACM-funds
+* B extracts the Secret packed inside A's BTC-redeem transaction
+* B uses this Secret to unlock the ACM-funds
 
-##### Extract Secret
+##### B extracts the Secret from A's transaction
 
 ```bash
 $ acmatomicswap -testnet extractsecret 020000000105c3c623d903430ee473fdf30edcf7bd90f38ac476afe2b6bcc6afbbd676089700000000ef47304402202df3c0ce602e5618bcdc9e5d599a1104ffb7cab1197e8c8d252625c8ac74380e02202c703e996fe39e452da21dc5a0c32471ebc2e5fe0b819d3f0292ea0d672dc9f1012102b3d5c42665e3dfbeb467e848eb66150f4847617aaa161510633297db35c27d1120b731f4129255bb0e9303dd3114cbb82fd38e7732da9c7eba4367e4ba7b5c6bcc514c616382012088a8206d957766ba77b2b2b77f8d0c1455ee359aafbd87edce839c574c8b7d11a1f3e08876a9141d0d0779ad4f9dcff308630a4a284c1aa6efbc7b67046026635cb17576a914a56407e615b3957442b47e6d4c07cfb0041404ac6888acffffffff019e020000000000001976a9142a496b870c735e5e7000f64f6b154ab2d0af259a88ac6026635c 6d957766ba77b2b2b77f8d0c1455ee359aafbd87edce839c574c8b7d11a1f3e0
@@ -140,7 +142,7 @@ Secret: b731f4129255bb0e9303dd3114cbb82fd38e7732da9c7eba4367e4ba7b5c6bcc
 $ Secret: b731f4129255bb0e9303dd3114cbb82fd38e7732da9c7eba4367e4ba7b5c6bcc
 ````
 
-##### Redeem ACMs
+##### B redeems ACMs by using the Secret as one of the parameters
 
 ```bash
 acmatomicswap --testnet redeem 6382012088a8206d957766ba77b2b2b77f8d0c1455ee359aafbd87edce839c574c8b7d11a1f3e08876a914663b5544c11783c6742c5caa612c2e54a771b26367048ad6615cb17576a914722b7c937b2c788756bda0c4c5bc691792d968116888ac 02000000011936ac89e57c792b3c8aa2405c61aa501b45a9e5bbb496f79d3eff627f02ff03000000006a4730440220199e3fc57039ab38c923ad418d61804b0ebdcfd8e8134736ac13201de47da77202200a7e34f919488a346174e0560b92656bf81f368d9a6bd5d8c7dcacb2f13323c7012102df656a76f5cebb5f48ad5c94a608dcc391c44b9c883963766543a54b9e668020feffffff0200ca9a3b0000000017a914e02d7dfc62001c4fe39036e9552a81a96698cbdf87a2bff0050000000017a91424019fe10bfd1712eab0cc505d75e9f4669276cd8700000000 b731f4129255bb0e9303dd3114cbb82fd38e7732da9c7eba4367e4ba7b5c6bcc
@@ -153,3 +155,5 @@ Redeem transaction (e0a6a53069aaef3bd7c4577bf11e4d9ca7b39e85524e65cd61453bac16ed
 Publish redeem transaction? [y/N] y
 Published redeem transaction (e0a6a53069aaef3bd7c4577bf11e4d9ca7b39e85524e65cd61453bac16ede4a8)
 ```
+
+The atomic swap is now complete.
