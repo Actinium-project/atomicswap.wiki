@@ -2,13 +2,15 @@
 
 --------
 
-_Hint_: Depending on your configuration you might have to use additional parameters **--rpcuser** & **--rpcpass** to access the wallet.
+**Important**
 
-_Hint 2_: The commands from this tutorial are applicable to other supported cryptocurrencies as well.
+* Depending on your configuration you might have to use additional parameters **--rpcuser** & **--rpcpass** to access the wallet.
 
-_Hint 3_: To be able to execute atomic swaps you must use the [legacy variant](https://github.com/Actinium-project/Actinium/releases/tag/v0.18.5.0) of Actinium wallet.
+* The commands from this tutorial are applicable to other supported cryptocurrencies as well.
 
-_Hint 4_: Only use P2PKH addresses. This can be done via console by invoking *getnewaddress "" legacy*
+* To be able to execute atomic swaps you must use the [legacy variant](https://github.com/Actinium-project/Actinium/releases/tag/v0.18.5.0) of Actinium wallet.
+
+* Only use P2PKH addresses. This can be done via console by invoking *getnewaddress "" legacy*
 
 -------
 
