@@ -16,6 +16,7 @@
 
 ```bash
 testnet=1
+daemon=1
 debug=0
 shrinkdebugfile=1
 server=1
