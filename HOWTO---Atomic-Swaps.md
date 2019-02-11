@@ -4,7 +4,7 @@
 
 **Important**
 
-* Depending on your configuration you might have to use additional parameters **--rpcuser** & **--rpcpass** to access the wallet.
+* Depending on your configuration you might have to use additional parameters: **--rpcuser** and **--rpcpass** to access the wallet.
 
 * The commands from this tutorial are applicable to other supported cryptocurrencies as well.
 
